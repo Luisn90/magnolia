@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnolia Beauty & Fashion — San Diego, Valencia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream:  #F7F0E8;
+    --sand:   #E8D8C4;
+    --copper: #B8865A;
+    --gold:   #C9A05A;
+    --deep:   #2C1A0E;
+    --warm:   #8C6448;
+    --light:  #FBF6F0;
+    --white:  #FEFCFA;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Jost',sans-serif; background:var(--cream); color:var(--deep); overflow-x:hidden; }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:1.2rem 4rem;
+    display:flex; align-items:center; justify-content:space-between;
+    background:rgba(247,240,232,0.92); backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(184,134,90,0.15);
+    transition:box-shadow .4s;
+  }
+  .nav-logo { display:flex; align-items:center; gap:.9rem; text-decoration:none; }
+  .nav-logo-text { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:400; letter-spacing:.15em; color:var(--deep); text-transform:uppercase; line-height:1; }
+  .nav-logo-sub { font-size:.57rem; letter-spacing:.3em; text-transform:uppercase; color:var(--copper); display:block; margin-top:2px; font-family:'Jost',sans-serif; }
+  .nav-links { display:flex; gap:2.5rem; list-style:none; }
+  .nav-links a { font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--warm); text-decoration:none; font-weight:400; transition:color .3s; }
+  .nav-links a:hover { color:var(--copper); }
+  .nav-cta { font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; padding:.65rem 1.8rem; background:var(--copper); color:var(--white); text-decoration:none; border:1px solid var(--copper); transition:all .35s; }
+  .nav-cta:hover { background:var(--deep); border-color:var(--deep); }
+
+  /* HERO */
+  .hero { min-height:100vh; display:grid; grid-template-columns:1fr 1fr; padding-top:76px; overflow:hidden; }
+  .hero-left { display:flex; flex-direction:column; justify-content:center; padding:5rem 4rem 5rem 6rem; }
+  .hero-tag { font-size:.63rem; letter-spacing:.35em; text-transform:uppercase; color:var(--copper); margin-bottom:2rem; display:flex; align-items:center; gap:1rem; }
+  .hero-tag::before { content:''; display:block; width:36px; height:1px; background:var(--copper); }
+  .hero-title { font-family:'Cormorant Garamond',serif; font-size:5rem; line-height:1.05; font-weight:300; color:var(--deep); margin-bottom:1.8rem; }
+  .hero-title em { font-style:italic; color:var(--copper); }
+  .hero-sub { font-size:.88rem; line-height:1.9; color:var(--warm); max-width:360px; margin-bottom:3rem; font-weight:300; }
+  .hero-btns { display:flex; gap:1.2rem; flex-wrap:wrap; }
+  .btn-primary { padding:.9rem 2.6rem; background:var(--copper); color:var(--white); font-size:.7rem; letter-spacing:.22em; text-transform:uppercase; text-decoration:none; border:1px solid var(--copper); transition:all .35s; }
+  .btn-primary:hover { background:var(--deep); border-color:var(--deep); }
+  .btn-outline { padding:.9rem 2.2rem; border:1px solid var(--sand); color:var(--warm); font-size:.7rem; letter-spacing:.22em; text-transform:uppercase; text-decoration:none; transition:all .35s; }
+  .btn-outline:hover { border-color:var(--copper); color:var(--copper); }
+
+  .hero-right { position:relative; overflow:hidden; }
+  .hero-right img { width:100%; height:100%; object-fit:cover; transition:transform 8s ease; }
+  .hero-right:hover img { transform:scale(1.03); }
+  .hero-right::before { content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(to right, var(--cream) 0%, transparent 25%); }
+  .hero-stats { position:absolute; bottom:0; left:0; right:0; z-index:3; display:grid; grid-template-columns:repeat(3,1fr); }
+  .hero-stat { padding:1.4rem 1.8rem; background:rgba(247,240,232,0.93); backdrop-filter:blur(10px); border-right:1px solid rgba(184,134,90,0.15); border-top:1px solid rgba(184,134,90,0.15); }
+  .hero-stat:last-child { border-right:none; }
+  .stat-n { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:300; color:var(--copper); line-height:1; }
+  .stat-l { font-size:.58rem; letter-spacing:.22em; text-transform:uppercase; color:var(--warm); margin-top:.3rem; display:block; }
+
+  /* TICKER */
+  .ticker { background:var(--deep); padding:.9rem 0; overflow:hidden; white-space:nowrap; }
+  .ticker-track { display:inline-flex; gap:3.5rem; animation:tick 30s linear infinite; }
+  .ti { font-size:.63rem; letter-spacing:.28em; text-transform:uppercase; color:var(--sand); display:inline-flex; align-items:center; gap:1.2rem; }
+  .td { color:var(--gold); }
+  @keyframes tick { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* GENERAL */
+  section { padding:6.5rem 0; }
+  .container { max-width:1280px; margin:0 auto; padding:0 4rem; }
+  .stag { font-size:.62rem; letter-spacing:.35em; text-transform:uppercase; color:var(--copper); margin-bottom:1rem; font-weight:400; display:flex; align-items:center; gap:.8rem; }
+  .stag::after { content:''; width:40px; height:1px; background:var(--copper); }
+  .stitle { font-family:'Cormorant Garamond',serif; font-size:3.2rem; font-weight:300; line-height:1.1; color:var(--deep); }
+  .stitle em { font-style:italic; color:var(--copper); }
+
+  /* ABOUT */
+  .about { background:var(--white); }
+  .about-grid { display:grid; grid-template-columns:5fr 6fr; gap:6rem; align-items:center; }
+  .about-img { position:relative; }
+  .about-img-main { aspect-ratio:3/4; overflow:hidden; }
+  .about-img-main img { width:100%; height:100%; object-fit:cover; transition:transform .8s; }
+  .about-img-main:hover img { transform:scale(1.04); }
+  .about-badge { position:absolute; bottom:2.5rem; right:-2rem; background:var(--copper); color:var(--white); padding:1.6rem 2rem; text-align:center; box-shadow:0 20px 60px rgba(184,134,90,0.35); }
+  .badge-n { font-family:'Cormorant Garamond',serif; font-size:2.5rem; font-weight:300; line-height:1; }
+  .badge-l { font-size:.58rem; letter-spacing:.2em; text-transform:uppercase; display:block; margin-top:.4rem; opacity:.85; }
+  .about-body p { font-size:.9rem; line-height:1.95; color:var(--warm); margin-bottom:1.4rem; font-weight:300; }
+  .pills { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin:2rem 0 2.8rem; }
+  .pill { padding:1.3rem 1.5rem; border:1px solid rgba(184,134,90,0.2); transition:border-color .3s; }
+  .pill:hover { border-color:var(--copper); }
+  .pill-t { font-size:.7rem; letter-spacing:.15em; text-transform:uppercase; color:var(--deep); margin-bottom:.35rem; font-weight:500; }
+  .pill-d { font-size:.78rem; color:var(--warm); font-weight:300; }
+
+  /* SERVICES */
+  .services { background:var(--cream); }
+  .svc-head { display:grid; grid-template-columns:1fr 1fr; gap:4rem; margin-bottom:4rem; align-items:end; }
+  .svc-desc { font-size:.88rem; line-height:1.85; color:var(--warm); font-weight:300; }
+  .svc-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5px; background:rgba(184,134,90,0.15); }
+  .sc { background:var(--white); overflow:hidden; transition:background .4s; }
+  .sc:hover { background:var(--deep); }
+  .sc-img { aspect-ratio:4/3; overflow:hidden; }
+  .sc-img img { width:100%; height:100%; object-fit:cover; filter:saturate(.85); transition:transform .6s, filter .4s; }
+  .sc:hover .sc-img img { transform:scale(1.07); filter:saturate(1); }
+  .sc-body { padding:1.4rem 1.7rem; }
+  .sc-num { font-family:'Cormorant Garamond',serif; font-size:1.3rem; color:var(--copper); margin-bottom:.5rem; transition:color .3s; }
+  .sc:hover .sc-num { color:var(--gold); }
+  .sc-name { font-size:.75rem; letter-spacing:.16em; text-transform:uppercase; color:var(--deep); margin-bottom:.45rem; font-weight:500; transition:color .3s; }
+  .sc:hover .sc-name { color:var(--white); }
+  .sc-desc { font-size:.76rem; line-height:1.6; color:var(--warm); font-weight:300; transition:color .3s; }
+  .sc:hover .sc-desc { color:var(--sand); }
+  .sc-price { display:inline-block; margin-top:.7rem; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--copper); transition:color .3s; }
+  .sc:hover .sc-price { color:var(--gold); }
+
+  /* PACKAGES */
+  .packages { background:var(--deep); }
+  .packages .stag { color:var(--gold); }
+  .packages .stag::after { background:var(--gold); }
+  .packages .stitle { color:var(--cream); }
+  .packages .stitle em { color:var(--gold); }
+  .pkg-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(201,160,90,0.12); margin-top:3.5rem; }
+  .pc { background:rgba(44,26,14,.6); padding:2.5rem 2.2rem; position:relative; transition:background .4s; }
+  .pc::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:transparent; transition:background .4s; }
+  .pc:hover { background:rgba(44,26,14,.9); }
+  .pc:hover::before { background:var(--gold); }
+  .pb { font-size:.6rem; letter-spacing:.28em; text-transform:uppercase; color:var(--gold); margin-bottom:1.2rem; display:block; }
+  .pb.pop { background:var(--gold); color:var(--deep); display:inline-block; padding:.28rem 1rem; }
+  .pn { font-family:'Cormorant Garamond',serif; font-size:1.75rem; font-weight:300; color:var(--cream); margin-bottom:.4rem; }
+  .pp { font-family:'Cormorant Garamond',serif; font-size:2.8rem; font-weight:300; color:var(--gold); line-height:1; margin:1rem 0; }
+  .pp sup { font-family:'Jost',sans-serif; font-size:1rem; vertical-align:super; }
+  .pl { list-style:none; margin:1.4rem 0 2rem; }
+  .pl li { font-size:.78rem; color:rgba(247,240,232,.68); padding:.45rem 0; border-bottom:1px solid rgba(201,160,90,.1); display:flex; align-items:center; gap:.8rem; font-weight:300; }
+  .pl li::before { content:'✦'; color:var(--gold); font-size:.55rem; flex-shrink:0; }
+  .pcta { display:block; text-align:center; padding:.82rem; border:1px solid rgba(201,160,90,.4); color:var(--gold); text-decoration:none; font-size:.66rem; letter-spacing:.2em; text-transform:uppercase; transition:all .35s; }
+  .pcta:hover { background:var(--gold); color:var(--deep); border-color:var(--gold); }
+
+  /* STORE */
+  .store { background:var(--light); }
+  .store-head { text-align:center; max-width:540px; margin:0 auto 4rem; }
+  .sc2 { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-bottom:2.5rem; }
+  .scat { position:relative; aspect-ratio:3/4; overflow:hidden; cursor:pointer; }
+  .scat img { width:100%; height:100%; object-fit:cover; filter:saturate(.78); transition:transform .7s, filter .5s; }
+  .scat:hover img { transform:scale(1.06); filter:saturate(1); }
+  .sov { position:absolute; inset:0; background:linear-gradient(to top, rgba(44,26,14,.72) 0%, rgba(44,26,14,.05) 60%); display:flex; flex-direction:column; justify-content:flex-end; padding:2rem; transition:background .4s; }
+  .scat:hover .sov { background:linear-gradient(to top, rgba(184,134,90,.72) 0%, rgba(44,26,14,.05) 60%); }
+  .scat-l { font-size:.6rem; letter-spacing:.3em; text-transform:uppercase; color:var(--sand); margin-bottom:.35rem; }
+  .scat-n { font-family:'Cormorant Garamond',serif; font-size:1.9rem; font-weight:300; color:var(--white); margin-bottom:.9rem; }
+  .scat-a { font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:var(--white); text-decoration:none; border-bottom:1px solid rgba(255,255,255,.4); padding-bottom:2px; width:fit-content; }
+  .pay { background:var(--white); padding:1.8rem 3rem; display:flex; align-items:center; gap:1.5rem; justify-content:center; flex-wrap:wrap; border:1px solid rgba(184,134,90,0.15); }
+  .pay-l { font-size:.62rem; letter-spacing:.22em; text-transform:uppercase; color:var(--warm); }
+  .pay-c { padding:.4rem 1.3rem; background:var(--cream); font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--deep); border:1px solid rgba(184,134,90,0.2); }
+
+  /* GALLERY */
+  .gallery { background:var(--white); }
+  .gallery-head { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:2.5rem; }
+  .gg { display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:280px 280px; gap:2px; background:rgba(184,134,90,0.12); }
+  .gi { overflow:hidden; position:relative; }
+  .gi:nth-child(1) { grid-column:span 2; grid-row:span 2; }
+  .gi:nth-child(4) { grid-column:span 2; }
+  .gi img { width:100%; height:100%; object-fit:cover; filter:saturate(.82) brightness(.96); transition:transform .7s, filter .5s; }
+  .gi:hover img { transform:scale(1.07); filter:saturate(1) brightness(1); }
+  .gi::after { content:''; position:absolute; inset:0; background:rgba(44,26,14,0); transition:background .4s; }
+  .gi:hover::after { background:rgba(184,134,90,.18); }
+
+  /* TESTIMONIALS */
+  .testi { background:var(--cream); }
+  .testi-head { text-align:center; margin-bottom:3.5rem; }
+  .tg { display:grid; grid-template-columns:repeat(3,1fr); gap:1.8rem; }
+  .tc { padding:2.3rem; background:var(--white); border:1px solid rgba(184,134,90,.12); transition:border-color .4s, box-shadow .4s; }
+  .tc:hover { border-color:rgba(184,134,90,.4); box-shadow:0 16px 50px rgba(184,134,90,.08); }
+  .ts { color:var(--gold); font-size:.95rem; margin-bottom:1.1rem; }
+  .tt { font-family:'Cormorant Garamond',serif; font-size:1.05rem; line-height:1.72; color:var(--deep); font-style:italic; font-weight:300; margin-bottom:1.4rem; }
+  .ta { font-size:.7rem; letter-spacing:.15em; text-transform:uppercase; color:var(--warm); }
+  .tsv { font-size:.65rem; color:var(--copper); margin-top:.2rem; }
+
+  /* FAQ */
+  .faq { background:var(--deep); }
+  .faq .stag { color:var(--gold); }
+  .faq .stag::after { background:var(--gold); }
+  .faq .stitle { color:var(--cream); }
+  .faq .stitle em { color:var(--gold); }
+  .fg2 { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:rgba(201,160,90,.1); margin-top:3.5rem; }
+  .fi2 { background:rgba(44,26,14,.5); padding:2rem 2.3rem; cursor:pointer; transition:background .35s; }
+  .fi2:hover { background:rgba(44,26,14,.85); }
+  .fq { font-size:.8rem; color:var(--cream); display:flex; justify-content:space-between; align-items:start; gap:1rem; transition:color .3s; }
+  .fi2.open .fq { color:var(--gold); }
+  .ficon { color:var(--gold); font-size:1.2rem; flex-shrink:0; transition:transform .3s; }
+  .fi2.open .ficon { transform:rotate(45deg); }
+  .fa2 { font-size:.78rem; line-height:1.75; color:rgba(247,240,232,.65); max-height:0; overflow:hidden; transition:max-height .4s, margin-top .4s; font-weight:300; }
+  .fi2.open .fa2 { max-height:200px; margin-top:1rem; }
+
+  /* CONTACT */
+  .contact { background:var(--cream); }
+  .cgrid { display:grid; grid-template-columns:1fr 1fr; gap:6rem; align-items:start; }
+  .cdetails { margin:2.5rem 0; display:flex; flex-direction:column; gap:1.8rem; }
+  .cdl { font-size:.6rem; letter-spacing:.3em; text-transform:uppercase; color:var(--copper); margin-bottom:.45rem; }
+  .cdv { font-size:.9rem; color:var(--deep); line-height:1.65; }
+  .cdv a { color:var(--deep); text-decoration:none; transition:color .3s; }
+  .cdv a:hover { color:var(--copper); }
+  .hrs { display:grid; grid-template-columns:auto 1fr; gap:.28rem 1.4rem; font-size:.8rem; }
+  .hd { color:var(--warm); font-weight:300; }
+  .ht { color:var(--deep); }
+  .fwrap { background:var(--white); padding:3rem; border:1px solid rgba(184,134,90,.2); }
+  .ftit { font-family:'Cormorant Garamond',serif; font-size:1.75rem; font-weight:300; color:var(--deep); margin-bottom:.4rem; }
+  .fsub { font-size:.76rem; color:var(--warm); margin-bottom:2rem; font-weight:300; }
+  .fgrp { margin-bottom:1.3rem; }
+  .flbl { display:block; font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:var(--warm); margin-bottom:.45rem; }
+  .finp,.fsel,.fta { width:100%; padding:.82rem 1rem; border:1px solid rgba(184,134,90,.25); background:var(--cream); font-family:'Jost',sans-serif; font-size:.83rem; color:var(--deep); outline:none; transition:border-color .3s; appearance:none; }
+  .finp:focus,.fsel:focus,.fta:focus { border-color:var(--copper); }
+  .fta { resize:vertical; min-height:90px; }
+  .fsbtn { width:100%; padding:1rem; background:var(--copper); color:var(--white); border:none; cursor:pointer; font-family:'Jost',sans-serif; font-size:.7rem; letter-spacing:.25em; text-transform:uppercase; transition:background .35s; }
+  .fsbtn:hover { background:var(--deep); }
+  .fok { text-align:center; padding:2.5rem; font-family:'Cormorant Garamond',serif; font-size:1.3rem; color:var(--copper); display:none; }
+
+  /* FOOTER */
+  footer { background:var(--deep); padding:5rem 0 2.5rem; border-top:1px solid rgba(201,160,90,.1); }
+  .ftop { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:4rem; margin-bottom:4rem; }
+  .fbrand { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:300; color:var(--cream); }
+  .fbrand em { color:var(--gold); font-style:italic; }
+  .ftagline { font-size:.76rem; color:rgba(247,240,232,.45); line-height:1.65; margin-top:1rem; max-width:270px; font-weight:300; }
+  .fcolt { font-size:.6rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); margin-bottom:1.4rem; }
+  .flinks { list-style:none; display:flex; flex-direction:column; gap:.75rem; }
+  .flinks a { font-size:.78rem; color:rgba(247,240,232,.5); text-decoration:none; font-weight:300; transition:color .3s; }
+  .flinks a:hover { color:var(--cream); }
+  .fbot { display:flex; justify-content:space-between; align-items:center; padding-top:2rem; border-top:1px solid rgba(201,160,90,.1); }
+  .fcopy { font-size:.68rem; color:rgba(247,240,232,.3); }
+  .ftopbtn { font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); text-decoration:none; transition:opacity .3s; }
+  .ftopbtn:hover { opacity:.7; }
+
+  /* WA */
+  .wa { position:fixed; bottom:2rem; right:2rem; z-index:200; background:#25D366; color:white; width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; text-decoration:none; box-shadow:0 8px 30px rgba(37,211,102,.4); transition:transform .3s, box-shadow .3s; }
+  .wa:hover { transform:scale(1.08); box-shadow:0 12px 40px rgba(37,211,102,.5); }
+
+  /* REVEAL */
+  .r { opacity:0; transform:translateY(24px); transition:opacity .7s cubic-bezier(.25,.46,.45,.94), transform .7s cubic-bezier(.25,.46,.45,.94); }
+  .r.v { opacity:1; transform:none; }
+
+  /* RESPONSIVE */
+  @media(max-width:1024px){
+    .hero{grid-template-columns:1fr}
+    .hero-right{height:55vh}
+    .hero-left{padding:4rem 3rem}
+    .hero-title{font-size:3.5rem}
+    .about-grid,.cgrid{grid-template-columns:1fr}
+    .about-badge{right:1rem}
+    .svc-grid{grid-template-columns:repeat(2,1fr)}
+    .pkg-grid{grid-template-columns:1fr}
+    .tg{grid-template-columns:1fr}
+    .ftop{grid-template-columns:1fr 1fr; gap:3rem}
+    .nav-links{display:none}
+    .container{padding:0 2rem}
+  }
+  @media(max-width:768px){
+    .hero-title{font-size:2.6rem}
+    .sc2{grid-template-columns:1fr}
+    .fg2{grid-template-columns:1fr}
+    .gg{grid-template-columns:1fr 1fr; grid-template-rows:auto}
+    .gi:nth-child(1),.gi:nth-child(4){grid-column:span 1}
+    .ftop{grid-template-columns:1fr}
+    section{padding:4rem 0}
+    nav{padding:1rem 1.5rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#inicio" class="nav-logo">
+    <svg width="36" height="36" viewBox="0 0 60 60" fill="none">
+      <path d="M30 8 C24 14 18 20 18 28 C18 36 24 42 30 44 C36 42 42 36 42 28 C42 20 36 14 30 8Z" fill="none" stroke="#B8865A" stroke-width="1.8"/>
+      <path d="M12 24 C16 24 22 28 28 36 C29 38 30 42 30 42" fill="none" stroke="#B8865A" stroke-width="1.8"/>
+      <path d="M48 24 C44 24 38 28 32 36 C31 38 30 42 30 42" fill="none" stroke="#B8865A" stroke-width="1.8"/>
+      <circle cx="30" cy="28" r="3" fill="#C9A05A"/>
+    </svg>
+    <div>
+      <span class="nav-logo-text">Magnolia</span>
+      <span class="nav-logo-sub">Beauty &amp; Fashion</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#paquetes">Paquetes</a></li>
+    <li><a href="#tienda">Tienda</a></li>
+    <li><a href="#nosotros">Nosotras</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="https://wa.me/584125944627" class="nav-cta" target="_blank">Agenda tu cita</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-left">
+    <div class="hero-tag">San Diego · CC Brisas del Valle · Valencia</div>
+    <h1 class="hero-title">Donde la <em>belleza</em><br>encuentra su lugar.</h1>
+    <p class="hero-sub">Centro de belleza integral, spa y moda. Todo lo que mereces, en un solo espacio diseñado para ti.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/584125944627" class="btn-primary" target="_blank">Reservar cita →</a>
+      <a href="#servicios" class="btn-outline">Ver servicios</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="img/local.png" alt="Magnolia Beauty & Fashion — Interior del local">
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="stat-n">7+</div><span class="stat-l">Servicios</span></div>
+      <div class="hero-stat"><div class="stat-n">2026</div><span class="stat-l">Inauguradas</span></div>
+      <div class="hero-stat"><div class="stat-n">★★★★★</div><span class="stat-l">Clientas felices</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ti"><span class="td">✦</span>Manicura &amp; Pedicura</span>
+    <span class="ti"><span class="td">✦</span>Extensión de Pestañas</span>
+    <span class="ti"><span class="td">✦</span>Alisado sin Formol</span>
+    <span class="ti"><span class="td">✦</span>Masajes &amp; Spa</span>
+    <span class="ti"><span class="td">✦</span>Depilaciones</span>
+    <span class="ti"><span class="td">✦</span>Lencería de Encaje</span>
+    <span class="ti"><span class="td">✦</span>Perfumes Premium</span>
+    <span class="ti"><span class="td">✦</span>Ropa Deportiva</span>
+    <span class="ti"><span class="td">✦</span>Limpiezas Faciales</span>
+    <span class="ti"><span class="td">✦</span>Paquetes Corporales</span>
+    <span class="ti"><span class="td">✦</span>Manicura &amp; Pedicura</span>
+    <span class="ti"><span class="td">✦</span>Extensión de Pestañas</span>
+    <span class="ti"><span class="td">✦</span>Alisado sin Formol</span>
+    <span class="ti"><span class="td">✦</span>Masajes &amp; Spa</span>
+    <span class="ti"><span class="td">✦</span>Depilaciones</span>
+    <span class="ti"><span class="td">✦</span>Lencería de Encaje</span>
+    <span class="ti"><span class="td">✦</span>Perfumes Premium</span>
+    <span class="ti"><span class="td">✦</span>Ropa Deportiva</span>
+    <span class="ti"><span class="td">✦</span>Limpiezas Faciales</span>
+    <span class="ti"><span class="td">✦</span>Paquetes Corporales</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="nosotros">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img r">
+        <div class="about-img-main">
+          <img src="img/manicura.png" alt="Manicura Magnolia — con logo">
+        </div>
+        <div class="about-badge">
+          <div class="badge-n">2026</div>
+          <span class="badge-l">Inauguradas</span>
+        </div>
+      </div>
+      <div class="r">
+        <div class="stag">Nuestra historia</div>
+        <h2 class="stitle" style="margin-bottom:1.5rem;">Magnolia nació para hacerte sentir <em>extraordinaria.</em></h2>
+        <p>Somos un centro de belleza integral en CC Brisas del Valle, San Diego. Diseñado para que desde el primer momento sientas que estás exactamente donde mereces estar.</p>
+        <p>Servicios de salón de primer nivel, y también una tienda curada de lencería, perfumes y ropa deportiva. Todo en un lugar, con el sello Magnolia.</p>
+        <div class="pills">
+          <div class="pill"><div class="pill-t">Especialistas certificadas</div><div class="pill-d">Equipo formado y apasionado</div></div>
+          <div class="pill"><div class="pill-t">Productos premium</div><div class="pill-d">Solo materiales de alta calidad</div></div>
+          <div class="pill"><div class="pill-t">Ambiente exclusivo</div><div class="pill-d">Diseñado para tu bienestar</div></div>
+          <div class="pill"><div class="pill-t">Obsequio en cada visita</div><div class="pill-d">Exfoliación + hidratación incluidas</div></div>
+        </div>
+        <a href="https://wa.me/584125944627" class="btn-primary" target="_blank">Agenda ahora →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="servicios">
+  <div class="container">
+    <div class="svc-head">
+      <div class="r"><div class="stag">Nuestros servicios</div><h2 class="stitle">Todo lo que <em>mereces</em></h2></div>
+      <p class="svc-desc r">Desde el retoque perfecto hasta la experiencia de spa más completa. Cada servicio pensado para transformarte.</p>
+    </div>
+  </div>
+  <div class="svc-grid">
+    <div class="sc r">
+      <div class="sc-img"><img src="img/manicura.png" alt="Manicura"></div>
+      <div class="sc-body">
+        <div class="sc-num">01</div>
+        <div class="sc-name">Manicura &amp; Pedicura</div>
+        <div class="sc-desc">Tradicional, rusa, system jelly, polly-gel y pedicure. Exfoliación e hidratación de obsequio.</div>
+        <span class="sc-price">Desde $10</span>
+      </div>
+    </div>
+    <div class="sc r">
+      <div class="sc-img"><img src="https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=600&q=85" alt="Pestañas"></div>
+      <div class="sc-body">
+        <div class="sc-num">02</div>
+        <div class="sc-name">Pestañas &amp; Cejas</div>
+        <div class="sc-desc">Clásicas, efecto rímel, volumen brasileño, griego y wispy. Perfilado y diseño de cejas.</div>
+        <span class="sc-price">Desde $10</span>
+      </div>
+    </div>
+    <div class="sc r">
+      <div class="sc-img"><img src="img/spa-facial.png" alt="Spa Facial"></div>
+      <div class="sc-body">
+        <div class="sc-num">03</div>
+        <div class="sc-name">Spa &amp; Masajes</div>
+        <div class="sc-desc">Masaje relajante, descontracturante, exfoliación corporal. Limpiezas faciales VIP y Dermapen.</div>
+        <span class="sc-price">Desde $15</span>
+      </div>
+    </div>
+    <div class="sc r">
+      <div class="sc-img"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=85" alt="Estilismo"></div>
+      <div class="sc-body">
+        <div class="sc-num">04</div>
+        <div class="sc-name">Estilismo &amp; Hair</div>
+        <div class="sc-desc">Coloración, alisado sin formol (apto embarazadas), corte, ondas, peinados para novias.</div>
+        <span class="sc-price">Desde $10</span>
+      </div>
+    </div>
+    <div class="sc r">
+      <div class="sc-img"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=85" alt="Depilaciones"></div>
+      <div class="sc-body">
+        <div class="sc-num">05</div>
+        <div class="sc-name">Depilaciones</div>
+        <div class="sc-desc">Rostro completo, cuerpo y zona íntima. Cejas, bozo, nariz, axila, piernas, bikini y más.</div>
+        <span class="sc-price">Desde $3</span>
+      </div>
+    </div>
+    <div class="sc r">
+      <div class="sc-img"><img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&q=85" alt="Maquillaje"></div>
+      <div class="sc-body">
+        <div class="sc-num">06</div>
+        <div class="sc-name">Maquillaje</div>
+        <div class="sc-desc">Para eventos, quinceañeras, bodas y fotografía. Artistas certificadas.</div>
+        <span class="sc-price">Consultar</span>
+      </div>
+    </div>
+    <div class="sc r">
+      <div class="sc-img"><img src="img/masaje.png" alt="Tratamientos Corporales"></div>
+      <div class="sc-body">
+        <div class="sc-num">07</div>
+        <div class="sc-name">Tratamientos Corporales</div>
+        <div class="sc-desc">Maderoterapia, aparatología, drenaje linfático, levantamiento de glúteos.</div>
+        <span class="sc-price">Desde $40</span>
+      </div>
+    </div>
+    <div class="sc r" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2.5rem;background:var(--cream);cursor:default;">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:3.5rem;color:var(--copper);line-height:1;margin-bottom:1rem;">+</div>
+      <div style="font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--deep);margin-bottom:.5rem;font-weight:500;">¿Otro servicio?</div>
+      <div style="font-size:.76rem;color:var(--warm);font-weight:300;margin-bottom:1.2rem;">Siempre sumando nuevas especialidades.</div>
+      <a href="https://wa.me/584125944627" style="font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--copper);text-decoration:none;border-bottom:1px solid rgba(184,134,90,0.5);padding-bottom:2px;" target="_blank">Consúltanos →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages" id="paquetes">
+  <div class="container">
+    <div class="r"><div class="stag">Paquetes especiales</div></div>
+    <h2 class="stitle r">Tu experiencia <em>más completa</em></h2>
+    <div class="pkg-grid">
+      <div class="pc r"><span class="pb">Bienestar</span><div class="pn">Masaje Relajante</div><div class="pp"><sup>$</sup>25</div><ul class="pl"><li>1 sesión de 60 min</li><li>Aceites aromáticos premium</li><li>Ambiente spa</li></ul><a href="https://wa.me/584125944627?text=Hola!%20Quiero%20reservar%20Masaje%20Relajante" class="pcta" target="_blank">Reservar →</a></div>
+      <div class="pc r" style="background:rgba(201,160,90,.07);"><span class="pb pop">★ Más popular</span><div class="pn">Combo Mani + Pedi</div><div class="pp"><sup>$</sup>22</div><ul class="pl"><li>Manicura rusa</li><li>Pedicure completo</li><li>Exfoliación + hidratación de obsequio</li></ul><a href="https://wa.me/584125944627?text=Hola!%20Quiero%20el%20Combo%20Mani%2BPedi" class="pcta" target="_blank">Reservar →</a></div>
+      <div class="pc r"><span class="pb">Corporal</span><div class="pn">Reductivo Básico</div><div class="pp"><sup>$</sup>80</div><ul class="pl"><li>6 sesiones de masaje</li><li>Drenaje linfático</li><li>Aparatología incluida</li></ul><a href="https://wa.me/584125944627?text=Hola!%20Quiero%20info%20Paquete%20Reductivo%20Básico" class="pcta" target="_blank">Consultar →</a></div>
+      <div class="pc r"><span class="pb">Transformador</span><div class="pn">Masaje Full</div><div class="pp"><sup>$</sup>120</div><ul class="pl"><li>12 masajes moldeadores</li><li>Maderoterapia + aparatología</li><li>Plan de alimentación</li><li>Sesión de nutrientes</li></ul><a href="https://wa.me/584125944627?text=Hola!%20Quiero%20info%20Masaje%20Full" class="pcta" target="_blank">Consultar →</a></div>
+      <div class="pc r" style="background:rgba(201,160,90,.07);"><span class="pb">★ Premium</span><div class="pn">Masaje VIP</div><div class="pp"><sup>$</sup>150</div><ul class="pl"><li>12 masajes moldeadores</li><li>Control peso y medidas</li><li>Maderoterapia + aparatología</li><li>Exfoliación + hidratación</li><li>Sesión de nutrientes</li></ul><a href="https://wa.me/584125944627?text=Hola!%20Quiero%20el%20Masaje%20VIP" class="pcta" target="_blank">Reservar VIP →</a></div>
+      <div class="pc r"><span class="pb">Estilismo</span><div class="pn">Alisado Premium</div><div class="pp"><sup>$</sup>40</div><ul class="pl"><li>Fórmula sin formol</li><li>Apto embarazadas y niñas</li><li>Corte de puntas incluido</li><li>Hidratación profunda</li></ul><a href="https://wa.me/584125944627?text=Hola!%20Quiero%20reservar%20Alisado%20Premium" class="pcta" target="_blank">Reservar →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORE -->
+<section class="store" id="tienda">
+  <div class="container">
+    <div class="store-head r">
+      <div class="stag" style="justify-content:center;">Magnolia Fashion</div>
+      <h2 class="stitle">Belleza que <em>también se viste.</em></h2>
+      <p style="font-size:.88rem;color:var(--warm);margin-top:1rem;font-weight:300;">Una selección curada de lencería de encaje, perfumes premium, ropa deportiva y maquillaje.</p>
+    </div>
+    <div class="sc2">
+      <div class="scat r"><img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=800&q=85" alt="Lencería"><div class="sov"><div class="scat-l">Colección</div><div class="scat-n">Lencería</div><a href="https://wa.me/584125944627?text=Hola!%20Quiero%20ver%20lencería" class="scat-a" target="_blank">Ver colección →</a></div></div>
+      <div class="scat r"><img src="https://images.unsplash.com/photo-1541643600914-78b084683702?w=800&q=85" alt="Perfumes"><div class="sov"><div class="scat-l">Premium</div><div class="scat-n">Perfumes</div><a href="https://wa.me/584125944627?text=Hola!%20Quiero%20ver%20perfumes" class="scat-a" target="_blank">Ver fragancias →</a></div></div>
+      <div class="scat r"><img src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=800&q=85" alt="Ropa Deportiva"><div class="sov"><div class="scat-l">Activa</div><div class="scat-n">Ropa Deportiva</div><a href="https://wa.me/584125944627?text=Hola!%20Quiero%20ver%20ropa%20deportiva" class="scat-a" target="_blank">Ver colección →</a></div></div>
+    </div>
+    <div class="pay r">
+      <span class="pay-l">Métodos de pago</span>
+      <span class="pay-c">Efectivo</span><span class="pay-c">Transferencia</span><span class="pay-c">Pago Móvil</span><span class="pay-c">Zelle</span>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <div class="container">
+    <div class="gallery-head r">
+      <div><div class="stag">Galería</div><h2 class="stitle">Resultados que <em>hablan solos.</em></h2></div>
+      <a href="https://www.instagram.com/_spamagnolia/" target="_blank" class="btn-outline">Ver Instagram →</a>
+    </div>
+    <div class="gg">
+      <div class="gi"><img src="img/local.png" alt="Interior Magnolia"></div>
+      <div class="gi"><img src="img/spa-facial.png" alt="Spa Facial"></div>
+      <div class="gi"><img src="img/masaje.png" alt="Masaje Corporal"></div>
+      <div class="gi"><img src="img/manicura.png" alt="Manicura Magnolia"></div>
+      <div class="gi"><img src="https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=600&q=85" alt="Pestañas"></div>
+      <div class="gi"><img src="https://images.unsplash.com/photo-1541643600914-78b084683702?w=600&q=85" alt="Perfumes"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <div class="container">
+    <div class="testi-head r">
+      <div class="stag" style="justify-content:center;">Testimonios</div>
+      <h2 class="stitle">Lo que dicen <em>nuestras clientas</em></h2>
+    </div>
+    <div class="tg">
+      <div class="tc r"><div class="ts">★★★★★</div><p class="tt">"Magnolia cambió completamente mi experiencia de belleza. Las chicas son súper profesionales y el lugar es hermoso. Mis uñas quedaron perfectas."</p><div class="ta">Valentina R.</div><div class="tsv">Manicura Rusa</div></div>
+      <div class="tc r"><div class="ts">★★★★★</div><p class="tt">"El masaje VIP fue una experiencia increíble. Llevaba semanas con contracturas y salí completamente renovada. El ambiente es súper relajante."</p><div class="ta">María C.</div><div class="tsv">Masaje VIP</div></div>
+      <div class="tc r"><div class="ts">★★★★★</div><p class="tt">"Me hice el alisado sin formol estando embarazada y quedé maravillada. El resultado fue increíble y me sentí completamente segura."</p><div class="ta">Sofía M.</div><div class="tsv">Alisado sin Formol</div></div>
+      <div class="tc r"><div class="ts">★★★★★</div><p class="tt">"Las pestañas wispy quedaron espectaculares. No tuve que usar rímel por semanas. La muchacha fue muy delicada y explicó todo el proceso."</p><div class="ta">Andrea P.</div><div class="tsv">Pestañas Wispy</div></div>
+      <div class="tc r"><div class="ts">★★★★★</div><p class="tt">"Fui por primera vez y ya no puedo imaginarme yendo a otro lugar. La lencería es divina y la manicura de las mejores en San Diego."</p><div class="ta">Daniela L.</div><div class="tsv">Manicura + Tienda</div></div>
+      <div class="tc r" style="background:var(--copper);border-color:var(--copper);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2.6rem;color:var(--white);margin-bottom:.8rem;line-height:1.2;">¿Ya eres<br><em>clienta?</em></div>
+        <a href="https://wa.me/584125944627" target="_blank" style="font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--white);border:1px solid rgba(255,255,255,.6);padding:.72rem 1.8rem;text-decoration:none;margin-top:.5rem;">Agenda tu visita →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <div class="r"><div class="stag">Preguntas frecuentes</div></div>
+    <h2 class="stitle r">Todo lo que necesitas <em>saber.</em></h2>
+    <div class="fg2">
+      <div class="fi2 r" onclick="tFaq(this)"><div class="fq">¿Necesito cita previa?<span class="ficon">+</span></div><div class="fa2">Sí, recomendamos reservar con anticipación, especialmente los sábados. Puedes hacerlo por WhatsApp al 0412-7552659 o desde el formulario de esta página.</div></div>
+      <div class="fi2 r" onclick="tFaq(this)"><div class="fq">¿Cuáles son los métodos de pago?<span class="ficon">+</span></div><div class="fa2">Aceptamos efectivo (USD y bolívares), transferencia bancaria, Zelle y pago móvil.</div></div>
+      <div class="fi2 r" onclick="tFaq(this)"><div class="fq">¿El alisado sin formol es seguro en embarazo?<span class="ficon">+</span></div><div class="fa2">Sí. Nuestra fórmula es 100% libre de formol, apta para niñas y mujeres embarazadas. Es uno de los pocos salones en San Diego que ofrece esta opción segura.</div></div>
+      <div class="fi2 r" onclick="tFaq(this)"><div class="fq">¿Cuánto duran las extensiones de pestañas?<span class="ficon">+</span></div><div class="fa2">Clásicas: 3–4 semanas. Volumen brasileño/griego: 3–5 semanas. Retoque recomendado cada 3–4 semanas.</div></div>
+      <div class="fi2 r" onclick="tFaq(this)"><div class="fq">¿Los servicios incluyen obsequio?<span class="ficon">+</span></div><div class="fa2">¡Sí! Todos los servicios de manicura y pedicura incluyen exfoliación e hidratación de obsequio, sin costo adicional.</div></div>
+      <div class="fi2 r" onclick="tFaq(this)"><div class="fq">¿Cuál es el horario de atención?<span class="ficon">+</span></div><div class="fa2">Lunes a Viernes: 10:00 am – 7:00 pm. Sábados: 9:00 am – 7:00 pm. Domingos: cerrado.</div></div>
+      <div class="fi2 r" onclick="tFaq(this)"><div class="fq">¿Hacen envíos de la tienda?<span class="ficon">+</span></div><div class="fa2">Los pedidos se coordinan por WhatsApp. Retiro en tienda o mensajería dentro de Valencia y municipios cercanos.</div></div>
+      <div class="fi2 r" style="display:flex;align-items:center;justify-content:center;cursor:default;"><a href="https://wa.me/584125944627" target="_blank" style="font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,160,90,.4);padding-bottom:3px;">Preguntar por WhatsApp →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contacto">
+  <div class="container">
+    <div class="cgrid">
+      <div class="r">
+        <div class="stag">Contáctanos</div>
+        <h2 class="stitle" style="margin-bottom:0;">Agenda tu <em>próxima visita.</em></h2>
+        <div class="cdetails">
+          <div><div class="cdl">Ubicación</div><div class="cdv">CC Brisas del Valle, San Diego<br>Valencia, Carabobo, Venezuela</div></div>
+          <div><div class="cdl">WhatsApp</div><div class="cdv"><a href="https://wa.me/584125944627" target="_blank">0412-7552659</a></div></div>
+          <div><div class="cdl">Instagram</div><div class="cdv"><a href="https://www.instagram.com/_spamagnolia/" target="_blank">@_spamagnolia</a><br><a href="https://www.instagram.com/magnoliabeautyfashion/" target="_blank">@magnoliabeautyfashion</a></div></div>
+          <div><div class="cdl">Horario</div><div class="cdv"><div class="hrs"><span class="hd">Lun – Vie</span><span class="ht">10:00 am – 7:00 pm</span><span class="hd">Sábados</span><span class="ht">9:00 am – 7:00 pm</span><span class="hd">Domingos</span><span class="ht">Cerrado</span></div></div></div>
+        </div>
+        <div style="aspect-ratio:4/3;overflow:hidden;">
+          <img src="img/local.png" alt="Local Magnolia" style="width:100%;height:100%;object-fit:cover;filter:saturate(.85);">
+        </div>
+      </div>
+      <div class="fwrap r">
+        <div class="ftit">Reservar cita</div>
+        <p class="fsub">Te contactamos en menos de 1 hora.</p>
+        <div id="fw">
+          <div class="fgrp"><label class="flbl">Nombre</label><input type="text" class="finp" placeholder="Tu nombre completo" id="fn"></div>
+          <div class="fgrp"><label class="flbl">WhatsApp</label><input type="tel" class="finp" placeholder="+58 412-0000000" id="fwa"></div>
+          <div class="fgrp"><label class="flbl">Servicio</label><select class="fsel" id="fs"><option value="">Selecciona un servicio</option><option>Manicura & Pedicura</option><option>Pestañas</option><option>Cejas & Depilación</option><option>Estilismo & Hair</option><option>Spa & Masajes</option><option>Paquetes Corporales</option><option>Maquillaje</option><option>Tienda</option><option>Otro</option></select></div>
+          <div class="fgrp"><label class="flbl">Mensaje (opcional)</label><textarea class="fta" placeholder="Cuéntanos algo más..." id="fm"></textarea></div>
+          <button class="fsbtn" onclick="sendForm()">Enviar solicitud →</button>
+        </div>
+        <div class="fok" id="fok">✦ ¡Mensaje recibido! Te contactamos pronto. 🌸</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="ftop">
+      <div>
+        <div class="fbrand">Magnolia <em>Beauty</em></div>
+        <div style="font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:.3rem;">&amp; Fashion</div>
+        <p class="ftagline">Centro de belleza integral, spa y moda en San Diego, Valencia. Donde la belleza encuentra su lugar.</p>
+      </div>
+      <div><div class="fcolt">Servicios</div><ul class="flinks"><li><a href="#servicios">Manicura & Pedicura</a></li><li><a href="#servicios">Pestañas & Cejas</a></li><li><a href="#servicios">Spa & Masajes</a></li><li><a href="#servicios">Estilismo</a></li><li><a href="#servicios">Depilaciones</a></li></ul></div>
+      <div><div class="fcolt">Tienda</div><ul class="flinks"><li><a href="#tienda">Lencería</a></li><li><a href="#tienda">Perfumes</a></li><li><a href="#tienda">Ropa Deportiva</a></li></ul></div>
+      <div><div class="fcolt">Contacto</div><ul class="flinks"><li><a href="https://wa.me/584125944627" target="_blank">WhatsApp</a></li><li><a href="https://www.instagram.com/_spamagnolia/" target="_blank">@_spamagnolia</a></li><li><a href="https://www.instagram.com/magnoliabeautyfashion/" target="_blank">@magnoliabeautyfashion</a></li></ul></div>
+    </div>
+    <div class="fbot">
+      <span class="fcopy">© 2026 Magnolia Beauty & Fashion · CC Brisas del Valle, San Diego, Venezuela</span>
+      <a href="#inicio" class="ftopbtn">Volver arriba ↑</a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/584125944627" target="_blank" class="wa" title="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e,i) => { if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('v'),i*55); obs.unobserve(e.target); } });
+  },{threshold:.08});
+  document.querySelectorAll('.r').forEach(el=>obs.observe(el));
+
+  function tFaq(el){
+    const o=el.classList.contains('open');
+    document.querySelectorAll('.fi2').forEach(i=>i.classList.remove('open'));
+    if(!o) el.classList.add('open');
+  }
+
+  function sendForm(){
+    const n=document.getElementById('fn').value.trim();
+    const w=document.getElementById('fwa').value.trim();
+    const s=document.getElementById('fs').value;
+    const m=document.getElementById('fm').value.trim();
+    if(!n||!w||!s){alert('Por favor completa los campos requeridos.');return;}
+    const t=`Hola! Soy ${n}. Quiero reservar: ${s}.${m?' Nota: '+m:''} Mi WhatsApp: ${w}`;
+    window.open(`https://wa.me/584125944627?text=${encodeURIComponent(t)}`, '_blank');
+    document.getElementById('fw').style.display='none';
+    const ok=document.getElementById('fok'); ok.style.display='block';
+    setTimeout(()=>{ok.style.display='none';document.getElementById('fw').style.display='block';},4000);
+  }
+
+  window.addEventListener('scroll',()=>{
+    document.getElementById('nav').style.boxShadow=window.scrollY>20?'0 4px 24px rgba(44,26,14,.07)':'none';
+  });
+</script>
+</body>
+</html>
